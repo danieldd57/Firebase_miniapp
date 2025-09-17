@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini App de Notas con Firebase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Mini App de Notas</h1>
+
+    <!-- SECCIÓN DE AUTENTICACIÓN (LOGIN Y REGISTRO) -->
+    <section id="auth-section">
+        <div class="form-container">
+            <h2>Registro</h2>
+            <form id="signup-form">
+                <input type="email" id="signup-email" placeholder="Correo electrónico" required>
+                <input type="password" id="signup-password" placeholder="Contraseña (mín. 6 caracteres)" required>
+                <button type="submit">Registrarse</button>
+            </form>
+        </div>
+
+        <div class="form-container">
+            <h2>Iniciar Sesión</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+        </div>
+        <p id="auth-error" class="error-message"></p>
+    </section>
+
+    <!-- SECCIÓN PRINCIPAL DE LA APP (NOTAS) -->
+    <section id="app-section" class="hide">
+        <div class="app-header">
+            <p>Bienvenido, <span id="user-email"></span></p>
+            <button id="logout-button">Cerrar Sesión</button>
+        </div>
+
+        <div class="form-container">
+            <h2>Crear nueva nota</h2>
+            <form id="create-note-form">
+                <input type="text" id="note-title" placeholder="Título de la nota" required>
+                <textarea id="note-content" placeholder="Contenido..." required></textarea>
+                <button type="submit">Guardar Nota</button>
+            </form>
+        </div>
+        
+        <h2>Mis Notas</h2>
+        <div id="notes-container">
+            <!-- Las notas se cargarán aquí dinámicamente -->
+        </div>
+    </section>
+
+    <!-- Importante: type="module" para que funcionen los imports -->
+    <script src="app.js" type="module"></script>
+
+</body>
+</html>
